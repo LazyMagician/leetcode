@@ -1,32 +1,19 @@
 class Solution {
     public void rotate(int[] nums, int k) {
         
-        // int rotateParam = k%nums.length;
-        
-        int l=0,r=nums.length-1;
-        int size=nums.length;
-        if(k%size ==0){
-            return;
-        }
+        int len = nums.length;
+        int pivot = k%len;
 
-        // reverse all
-        reverse(nums,l,r);
-
-        // reverse first k ele
-        l =0;
-        r = (k-1)%size;
-        reverse(nums,l,r);
-
-        // reverse k to len ele
-        l=k%size;
-        r=nums.length-1;
-        reverse(nums,l,r);
+        reverse(nums,0,len-pivot-1);
+        reverse(nums,len-pivot,len-1);
+        reverse(nums,0,len-1);
 
     }
+
     public void reverse(int[] nums,int l,int r){
-        // System.out.println("left : "+l+" right : "+r);
+        int tmp =0;
         while(l < r ){
-            int tmp = nums[l];
+            tmp = nums[l];
             nums[l] = nums[r];
             nums[r] = tmp;
             l++;
