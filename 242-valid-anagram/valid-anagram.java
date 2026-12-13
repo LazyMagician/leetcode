@@ -1,21 +1,25 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        int [] freqArray = new int[26];
-        
-        if(s.length() != t.length()){
-            return false;
-        }
-        for(char c:s.toCharArray()){
-            freqArray[c-'a'] +=1;
+        Map<Character,Integer> charVsFreq = new HashMap<>();
+
+        for(int i=0;i<s.length();i++){
+            charVsFreq.compute(s.charAt(i),(k,v)-> v == null?1:++v);
         }
 
-        for(char c:t.toCharArray()){
-            int key = c-'a';
-            freqArray[key] -=1;
-            
-            if(freqArray[key] < 0){
+     
+
+        for(int i=0;i<t.length();i++){
+            if(charVsFreq.containsKey(t.charAt(i)) && charVsFreq.get(t.charAt(i)) >=1){
+                charVsFreq.put(t.charAt(i),charVsFreq.get(t.charAt(i))-1);
+            }else{
+                System.out.println("1 "+i);
                 return false;
             }
+        }
+
+        for(Character key : charVsFreq.keySet()){
+            if(charVsFreq.get(key) !=0)
+            return false;
         }
         return true;
     }
