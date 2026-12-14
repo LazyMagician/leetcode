@@ -17,10 +17,9 @@ class Solution {
         }
 
         for(int i=0;i<len;i++){
-            int leftSum = i==0? 0:left[i-1];
-            int rightSum = i==len-1?0:right[i+1];
-
-            if(leftSum == rightSum ) return i;
+            if(i == 0 && right[i+1] == 0)  return i;
+            else if(i == len-1 && left[i-1] == 0) return i;
+            else if( i-1>=0 && i+1 <len && left[i-1] == right[i+1]) return i;
         }
         return -1;
         
