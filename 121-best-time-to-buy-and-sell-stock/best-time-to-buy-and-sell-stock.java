@@ -6,8 +6,8 @@ class Solution {
         for(int i=1;i<prices.length;i++){
             if(min > prices[i]){
                 min = prices[i];
-            }else{
-                prof = Math.max(prof,prices[i] - min);
+            }else if(prices[i] - min > prof){
+                prof = prices[i] - min;
 
             }
         }
