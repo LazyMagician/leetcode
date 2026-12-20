@@ -8,7 +8,7 @@ class Solution {
 
         List<Integer> list = new ArrayList<Integer>();
         for(int num:nums2){
-            if(nums1VsCount.containsKey(num) && nums1VsCount.get(num)>0){
+            if(nums1VsCount.containsKey(num)){
                 list.add(num);
                 nums1VsCount.merge(num,-1,Integer::sum);
             }
