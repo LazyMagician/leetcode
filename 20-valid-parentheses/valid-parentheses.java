@@ -1,42 +1,19 @@
 class Solution {
     public boolean isValid(String s) {
-        if(s.isEmpty())
-        return true;
         Stack<Character> stack = new Stack<>();
 
-        for(int i=0;i<s.length();i++){
-            char bracket = s.charAt(i);
-            if(bracket == '(' || bracket == '[' || bracket == '{'){
-                stack.push(bracket);
+        for(char c:s.toCharArray()){
+            if(stack.empty()) {
+                stack.push(c);
+                continue;
             }
-            else if(!stack.isEmpty()){
-                if(bracket == ')'){
-                    if(stack.peek() == '(')
-                        stack.pop();
-                    else{
-                        return false;
-                    }
-                }
-                else if(bracket == ']'){
-                    if(stack.peek() == '[')
-                        stack.pop();
-                    else{
-                    return false;
-                    }
-                }else if(bracket == '}'){
-                    if(stack.peek() == '{')
-                        stack.pop();
-                    else{
-                        return false;
-                    }
-                }
-            }else{
-                return false;
-            }
-        } 
+            Character curr = stack.peek(); 
+            if( curr == '(' && c == ')') stack.pop();
+            else if(curr == '{' && c == '}') stack.pop();
+            else if(curr == '[' && c == ']') stack.pop();
+            else stack.push(c);
+        }
 
-      return stack.isEmpty();
+        return stack.empty();
     }
-
- 
 }
