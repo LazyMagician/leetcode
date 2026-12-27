@@ -1,9 +1,10 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack<Character> stack = new Stack<>();
+        Deque<Character> stack = new ArrayDeque<>();
 
+        if(s.length()%2 != 0) return false;
         for(char c:s.toCharArray()){
-            if(stack.empty()) {
+            if(stack.isEmpty()) {
                 stack.push(c);
                 continue;
             }
@@ -15,6 +16,6 @@ class Solution {
             else if(curr == '(' || curr == '{' || curr == '[')stack.push(c);
         }
 
-        return stack.empty();
+        return stack.isEmpty();
     }
 }
