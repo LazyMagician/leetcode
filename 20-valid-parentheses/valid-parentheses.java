@@ -11,7 +11,8 @@ class Solution {
             if( curr == '(' && c == ')') stack.pop();
             else if(curr == '{' && c == '}') stack.pop();
             else if(curr == '[' && c == ']') stack.pop();
-            else stack.push(c);
+            else if(curr == ')' || curr == '}' || curr == ']') return false;
+            else if(curr == '(' || curr == '{' || curr == '[')stack.push(c);
         }
 
         return stack.empty();
