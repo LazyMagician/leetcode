@@ -9,11 +9,11 @@ class Solution {
                 continue;
             }
             Character curr = stack.peek(); 
-            if( curr == '(' && c == ')') stack.pop();
+            if(c == '(' || c == '{' || c == '[')stack.push(c);
+            else if( curr == '(' && c == ')') stack.pop();
             else if(curr == '{' && c == '}') stack.pop();
             else if(curr == '[' && c == ']') stack.pop();
-            else if(curr == ')' || curr == '}' || curr == ']') return false;
-            else if(curr == '(' || curr == '{' || curr == '[')stack.push(c);
+            else return false;
         }
 
         return stack.isEmpty();
